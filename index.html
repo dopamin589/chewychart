@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두근두근 쫀득차트 (Chewy Chart) — 그냥 차트 보는 앱입니다!</title>
+<meta name="description" content="그냥 차트 보는 앱입니다! 그냥 귀엽습니다! 코인 시세를 도트 마을에서 봐요.">
+<meta property="og:title" content="두근두근 쫀득차트">
+<meta property="og:description" content="그냥 차트 보는 앱입니다! 그냥 귀엽습니다!">
+<meta property="og:image" content="img/feature_1024x500.png">
+<link rel="icon" href="img/icon_512.png">
+<style>
+  @font-face { font-family: G; src: url(fonts/Galmuri11-Bold.ttf); font-display: swap; }
+  :root { --ink: #3d1534; --pink: #ff4f8a; --bg: #ffd9ec; --soft: #fff6fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+  img { image-rendering: pixelated; }
+  .px { font-family: G, sans-serif; letter-spacing: .5px; }
+  /* 도트 글자: 흰 테두리 + 진한 그림자 */
+  .pop { text-shadow: 3px 0 #fff, -3px 0 #fff, 0 3px #fff, 0 -3px #fff, 3px 3px #fff, -3px 3px #fff, 3px -3px #fff, -3px -3px #fff, 0 6px var(--ink); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* 맨 위 */
+  header { position: relative; overflow: hidden; padding: 56px 0 40px; text-align: center; }
+  .confetti i { position: absolute; width: 12px; height: 12px; opacity: .75; }
+  .logo { position: relative; display: inline-flex; align-items: center; gap: 18px; }
+  .logo img.icon { width: 96px; height: 96px; border: 4px solid var(--ink); background: #fff; }
+  h1 { margin: 0; font-size: 44px; line-height: 1.2; text-align: left; }
+  h1 small { display: block; font-size: 18px; color: #7a5a70; text-shadow: none; }
+  .motto { position: relative; margin: 34px 0 8px; font-size: 30px; line-height: 1.5; }
+  .motto .pk { color: var(--pink); }
+  .notgame { position: relative; display: inline-block; margin-top: 10px; padding: 6px 14px; background: #fff; border: 3px solid var(--ink); font-size: 15px; }
+  .cta { position: relative; display: inline-block; margin-top: 26px; padding: 12px 22px; background: #fff; border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); font-size: 18px; color: var(--ink); text-decoration: none; }
+  .cta span { color: #7a5a70; font-size: 14px; }
+  .friends { position: absolute; bottom: 0; height: 120px; }
+
+  /* 스크린샷 줄 */
+  .shots { display: flex; gap: 16px; overflow-x: auto; padding: 10px 20px 26px; scroll-snap-type: x mandatory; }
+  .shots img { height: 460px; flex: none; border: 4px solid var(--ink); box-shadow: 6px 6px 0 #3d153455; scroll-snap-align: center; background: #fff; }
+
+  /* 소개 칸들 */
+  section.card { background: var(--soft); border: 4px solid var(--ink); box-shadow: 8px 8px 0 #3d153433; margin: 26px 0; padding: 22px 26px; }
+  section.card h2 { margin: 0 0 8px; font-size: 24px; }
+  section.card p { margin: 6px 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+  .zones { font-size: 15px; display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .zones b { padding: 2px 8px; border: 3px solid var(--ink); background: #fff; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  .note { background: #fff; border: 3px dashed #f7a8c8; padding: 14px 18px; font-size: 15px; }
+  footer { padding: 30px 0 60px; text-align: center; font-size: 14px; color: #7a5a70; }
+  footer a { color: #c9345f; }
+  hr { border: 0; border-top: 3px dashed #f7a8c8; margin: 40px 0; }
+
+  @media (max-width: 720px) {
+    h1 { font-size: 24px; }
+    .logo img.icon { width: 64px; height: 64px; }
+    section.card h2 { font-size: 20px; }
+    .motto { font-size: 22px; }
+    .grid { grid-template-columns: 1fr; }
+    .shots img { height: 380px; }
+    .friends { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bob { animation: bob 1s steps(2) infinite; }
+    @keyframes bob { 50% { transform: translateY(-8px); } }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="confetti" aria-hidden="true">
+    <i style="left:6%;top:18%;background:#ff5f86"></i><i style="left:14%;top:62%;background:#ffcf3f;height:24px"></i>
+    <i style="left:24%;top:30%;background:#7fe0b8"></i><i style="left:33%;top:80%;background:#8fd0ff"></i>
+    <i style="left:46%;top:12%;background:#b9a6ff;height:24px"></i><i style="left:58%;top:70%;background:#ff9a3d"></i>
+    <i style="left:68%;top:24%;background:#ff5f86"></i><i style="left:77%;top:58%;background:#7fe0b8;height:24px"></i>
+    <i style="left:86%;top:16%;background:#ffcf3f"></i><i style="left:93%;top:74%;background:#8fd0ff"></i>
+  </div>
+  <img class="friends bob" src="img/bunny.png" alt="" style="left:4%">
+  <img class="friends bob" src="img/penguin.png" alt="" style="right:4%">
+  <div class="wrap">
+    <div class="logo">
+      <img class="icon" src="img/icon_512.png" alt="쫀득차트 아이콘">
+      <h1 class="px pop">두근두근 쫀득차트<small class="px">Chewy Chart</small></h1>
+    </div>
+    <p class="motto px pop">그냥 차트 보는 앱입니다!<br><span class="pk">그냥 귀엽습니다!</span></p>
+    <div class="notgame px">게임 아닙니다! 차트 보는 앱입니다!</div><br>
+    <span class="cta px">Google Play · 준비 중 <span>(곧 만나요)</span></span>
+  </div>
+</header>
+
+<div class="shots" aria-label="앱 화면">
+  <img src="img/01_candy-calm.png" alt="그냥 차트 보는 앱입니다! 그냥 귀엽습니다!">
+  <img src="img/02_candy-fever.png" alt="봉이 생길 때마다 팡!">
+  <img src="img/03_candy-mega.png" alt="다른 건 머리 아파서 다 뺐습니다! 막대기만 봐도 충분합니다!">
+  <img src="img/04_candy-galaxy.png" alt="볼 때 기분 좋으시라고 만들었습니다!">
+  <img src="img/05_candy-legend.png" alt="자산 종목 액수도 넣을 수 있어요!">
+  <img src="img/06_cat-super.png" alt="고양이 마을도 귀엽습니다!">
+  <img src="img/07_santa-legend.png" alt="산타 마을도 귀엽습니다!">
+  <img src="img/08_candy-cloudy.png" alt="내릴 때도 귀엽습니다!">
+</div>
+
+<main class="wrap">
+  <p style="text-align:center;font-size:18px">두근두근 쫀득차트는 코인 시세 차트를 귀여운 도트 마을 위에 띄워 주는 앱이에요.<br>점수도, 보상도 없어요. 지금 시세를 보기만 하는 앱입니다.</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2 class="px">막대기만 봐도 충분합니다</h2>
+      <p>다른 건 보면 머리 아파서 다 뺐습니다. 캔들(봉) 차트와 거래량만 크게 보여 줘요.</p>
+      <ul>
+        <li>분봉 · 일봉 · 월봉</li>
+        <li>두 손가락으로 벌리면 봉 굵기, 위아래로 벌리면 가격 확대</li>
+        <li>두 번 톡톡 누르면 처음 화면으로</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2 class="px">볼 때 기분 좋으시라고 만들었습니다</h2>
+      <p>가격이 오르면 마을이 들썩여요. 봉이 생길 때마다 팡! 많이 오르면 하늘이 바뀌어요.</p>
+      <div class="zones px"><b>HOT</b><b>FEVER</b><b>MEGA</b><b>SUPER FEVER</b><b>GALAXY</b><b>LEGEND</b></div>
+      <p>내릴 때는 비가 오고, 마을 친구들이 토닥토닥 위로해 줘요.<br><small>실제 가격 움직임에 맞춰서만 바뀌어요. 아무 때나 터지지 않아요.</small></p>
+    </section>
+    <section class="card">
+      <h2 class="px">마을은 골라 보세요</h2>
+      <p>사탕 마을 · 고양이 마을 · 산타 마을<br>옆으로 밀면 바로 바뀌어요.</p>
+    </section>
+    <section class="card">
+      <h2 class="px">자산 종목 액수도 넣을 수 있어요</h2>
+      <p>내 평단(1개 살 때 평균 가격)과 갯수를 넣으면 지금 얼마인지 보여 줘요.</p>
+      <p><b>넣은 숫자는 휴대폰 안에만 저장돼요.</b> 어디로도 보내지 않아요.</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2 class="px">그 밖에</h2>
+    <ul>
+      <li>★ 관심 종목 모아 보기</li>
+      <li>소리 크기 · 틱 소리 · 진동 켜고 끄기</li>
+      <li>휴대폰의 '동작 줄이기' 설정을 따라 움직임을 줄여요</li>
+      <li>한국어 / English</li>
+      <li>가입 없음, 로그인 없음, 광고 없음</li>
+    </ul>
+  </section>
+
+  <div class="note">
+    <b>꼭 읽어 주세요</b>
+    <ul>
+      <li>이 앱은 시세를 보여 주기만 해요. 사고팔기(거래)는 할 수 없어요.</li>
+      <li>이 앱이 보여 주는 내용은 투자 권유나 투자 조언이 아니에요.</li>
+      <li>시세는 늦게 오거나 실제와 다를 수 있어요.</li>
+    </ul>
+  </div>
+
+  <hr>
+
+  <section id="en" lang="en">
+    <h2 class="px" style="font-size:26px">Chewy Chart — It's just a chart app! It's just cute!</h2>
+    <p>Chewy Chart shows live coin price charts on top of a cute pixel-art village. It's not a game: no points, no rewards. You just watch the price.</p>
+    <ul>
+      <li><b>Candles are all you need</b> — just big candlesticks and volume. Minute / day / month candles, pinch to zoom, double-tap to reset.</li>
+      <li><b>Made to make you smile</b> — the village gets excited when the price goes up (HOT → FEVER → MEGA → SUPER FEVER → GALAXY → LEGEND), and friends pat you on the back when it goes down. It only reacts to real price moves.</li>
+      <li><b>Pick your village</b> — Candy, Cat or Santa. Swipe to switch.</li>
+      <li><b>Add your holdings</b> — your numbers stay on your phone and are never sent anywhere.</li>
+      <li>Watchlist · sound & vibration settings · follows Reduce Motion · Korean / English · no sign-up, no ads.</li>
+    </ul>
+    <p class="note">This app only shows prices; you can't buy or sell in it. Nothing in this app is investment advice. Prices may be delayed or differ from actual prices.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a href="privacy.html">개인정보처리방침 · Privacy Policy</a><br>
+  © 2026 두근두근 쫀득차트 · 글꼴: Galmuri (<a href="fonts/Galmuri-OFL.txt">SIL OFL</a>)
+</footer>
+
+</body>
+</html>
