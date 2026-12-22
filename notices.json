@@ -1,0 +1,15 @@
+{
+  "_설명": "쫀득차트 원격 공지 파일. 고치는 법은 notices-help.md 참고. notices 목록에 공지를 넣고 저장하면 1~2분 뒤 앱에 뜬다. '_예시'는 앱이 읽지 않는 보기용 칸.",
+  "_예시": {
+    "id": "jjajang-2027-01-05",
+    "tag": "안내",
+    "title": { "ko": "오늘은 짜장면이 먹고 싶어요", "en": "Craving noodles today", "ja": "今日はジャージャー麺の気分", "zh": "今天想吃炸醬麵" },
+    "body": { "ko": "여기에 하고 싶은 말을 써요.", "en": "Write anything here." },
+    "from": "2027-01-05",
+    "until": "2027-01-05",
+    "art": ["bunny_cheer", "ev_coffee"],
+    "color": "#ffe3ec",
+    "dark": false
+  },
+  "notices": []
+}
