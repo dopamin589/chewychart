@@ -3,13 +3,83 @@
   "_예시": {
     "id": "jjajang-2027-01-05",
     "tag": "안내",
-    "title": { "ko": "오늘은 짜장면이 먹고 싶어요", "en": "Craving noodles today", "ja": "今日はジャージャー麺の気分", "zh": "今天想吃炸醬麵" },
-    "body": { "ko": "여기에 하고 싶은 말을 써요.", "en": "Write anything here." },
+    "title": {
+      "ko": "오늘은 짜장면이 먹고 싶어요",
+      "en": "Craving noodles today",
+      "ja": "今日はジャージャー麺の気分",
+      "zh": "今天想吃炸醬麵"
+    },
+    "body": {
+      "ko": "여기에 하고 싶은 말을 써요.",
+      "en": "Write anything here."
+    },
     "from": "2027-01-05",
     "until": "2027-01-05",
-    "art": ["bunny_cheer", "ev_coffee"],
+    "art": [
+      "bunny_cheer",
+      "ev_coffee"
+    ],
     "color": "#ffe3ec",
     "dark": false
   },
-  "notices": []
+  "notices": [
+    {
+      "id": "jjajang-2026-12-23",
+      "tag": "안내",
+      "title": {
+        "ko": "오늘은 짜장면이 먹고 싶어요",
+        "en": "Craving black bean noodles today",
+        "ja": "今日はジャージャー麺の気分",
+        "zh": "今天想吃炸醬麵"
+      },
+      "body": {
+        "ko": "차트 보다가 갑자기 배가 고파졌어요.\n오늘 점심은 짜장면 어때요?",
+        "en": "Watching charts made me hungry.\nHow about noodles for lunch?",
+        "ja": "チャートを見ていたら急にお腹がすきました。\nお昼はジャージャー麺はどう？",
+        "zh": "看著K線突然餓了。\n今天午餐吃炸醬麵如何？"
+      },
+      "date": "2026-12-23",
+      "from": "2026-12-23",
+      "until": "2026-12-23",
+      "art": [
+        "bunny_cheer"
+      ],
+      "dots": [
+        {
+          "pixels": [
+            "......................kk",
+            ".....................kk.",
+            "...........gg.......kk..",
+            ".........bgbggb....kk...",
+            ".......bbBBbbbbbbkk.....",
+            ".....bbbBbbbbBbbbbk.....",
+            "...byyBbbbbBbbBbbBybb...",
+            "..byybbbbbbbbbbbbbbyyb..",
+            ".oooooooooooooooooooooo.",
+            ".orrrrrrrrrrrrrrrrrrrro.",
+            ".owwwwwwwwwwwwwwwssssso.",
+            "..orrrrrrrrrrrrrrrrrro..",
+            "..owwwwwwwwwwwwwssssso..",
+            "...owwwwwwwwwwwssssso...",
+            "...owwwwwwwwwwwssssso...",
+            "....owwwwwwwwwssssso....",
+            ".....oossssssssssoo.....",
+            ".......oooooooooo......."
+          ],
+          "palette": {
+            "o": "#3b2a4a",
+            "w": "#ffffff",
+            "s": "#d6e4f5",
+            "r": "#5b8fd9",
+            "b": "#4a2e1f",
+            "B": "#7a5038",
+            "y": "#ffd27a",
+            "g": "#7fd36b",
+            "k": "#c98a4a"
+          }
+        }
+      ],
+      "color": "#fff3c4"
+    }
+  ]
 }
